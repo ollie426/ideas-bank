@@ -234,7 +234,7 @@ async function loadEntries() {
   btn.disabled = true;
   document.getElementById('errorBox').style.display = 'none';
   try {
-    const res = await fetch(API + '?action=read', { credentials: 'include' });
+    const res = await fetch(API + '?action=read', { credentials:'omit' });
     if (!res.ok) throw new Error('HTTP ' + res.status);
     const data = await res.json();
     if (data.error) throw new Error(data.error);
@@ -326,7 +326,7 @@ async function submitEntry() {
   const btn = document.getElementById('submitBtn');
   btn.disabled=true; btn.textContent='Saving…';
   try {
-    const res = await fetch(API, { method:'POST', credentials:'include', body:JSON.stringify(payload) });
+    const res = await fetch(API, { method:'POST', credentials:'omit', body:JSON.stringify(payload) });
     const data = await res.json();
     if (data.error) throw new Error(data.error);
     showMsg('✓ Added to Sheet');
