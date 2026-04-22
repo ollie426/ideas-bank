@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pubity Group — Creative Ideas Bank</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:ital,wght@0,300;0,400;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f5f2eb; --bg2: #ede9e0; --bg3: #e4dfd3;
+    --ink: #1a1714; --ink2: #5a534a; --ink3: #9a9188;
+    --accent: #d4420a; --accent2: #f07040;
+    --green: #2d6a4f; --red: #c1121f; --blue: #1d4e89;
+    --border: #d6d0c4; --shadow: 0 2px 12px rgba(26,23,20,0.08);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'DM Mono', monospace; background: var(--bg); color: var(--ink); min-height: 100vh; }
+
+  header { background: var(--ink); padding: 0 32px; display: flex; align-items: center; height: 56px; position: sticky; top: 0; z-index: 100; gap: 16px; }
+  .logo { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 15px; color: #fff; }
+  .logo span { color: #f07040; }
+  .hdiv { width: 1px; background: #333; height: 20px; }
+  .htitle { font-size: 10px; letter-spacing: 0.18em; color: #777; text-transform: uppercase; }
+  .hright { margin-left: auto; display: flex; gap: 10px; align-items: center; }
+  .hcount { font-size: 10px; color: #555; letter-spacing: 0.1em; }
+  .btn { border: 1px solid #333; background: transparent; color: #aaa; padding: 6px 14px; font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; cursor: pointer; transition: all 0.15s; }
+  .btn:hover { border-color: #666; color: #ddd; }
+  .btn-primary { background: #d4420a; border-color: #d4420a; color: #fff; }
+  .btn-primary:hover { background: #f07040; border-color: #f07040; color: #fff; }
+
+  .statusbar { background: var(--bg2); border-bottom: 1px solid var(--border); padding: 10px 32px; display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+  .statusbar input, .statusbar select { background: #fff; border: 1px solid var(--border); padding: 7px 10px; font-family: 'DM Mono', monospace; font-size: 11px; color: var(--ink); outline: none; }
+  .statusbar input { width: 240px; }
+  .statusbar input:focus, .statusbar select:focus { border-color: var(--accent); }
+  .flabel { font-size: 9px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink3); }
+  .rcount { margin-left: auto; font-size: 10px; color: var(--ink3); }
+
+  main { padding: 28px 32px; }
+  .error-box { background: #fff0ee; border: 1px solid #ffc5bb; padding: 14px 18px; font-size: 11px; color: var(--red); margin-bottom: 20px; line-height: 1.6; }
+  .loading { display: flex; align-items: center; justify-content: center; height: 300px; flex-direction: column; gap: 16px; }
+  .dots span { width: 6px; height: 6px; background: var(--accent); border-radius: 50%; display: inline-block; margin: 0 2px; animation: blink 1.2s infinite; }
+  .dots span:nth-child(2) { animation-delay: 0.2s; } .dots span:nth-child(3) { animation-delay: 0.4s; }
+  @keyframes blink { 0%,80%,100%{opacity:0.2} 40%{opacity:1} }
+  .loading p { font-size: 11px; color: var(--ink3); letter-spacing: 0.12em; }
+
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 2px; }
+  .card { background: #fff; padding: 20px 22px; cursor: pointer; border: 1px solid transparent; transition: all 0.12s; display: flex; flex-direction: column; gap: 8px; }
+  .card:hover { border-color: var(--accent); transform: translateY(-1px); box-shadow: var(--shadow); }
+  .card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+  .card-brand { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 13px; color: var(--accent); }
+  .badge { font-size: 8px; letter-spacing: 0.14em; text-transform: uppercase; padding: 2px 7px; border: 1px solid var(--border); background: var(--bg2); color: var(--ink3); white-space: nowrap; }
+  .badge-in { background: #e6f1fb; color: #0c447c; border-color: #b5d4f4; }
+  .badge-out { background: #eaf3de; color: #27500a; border-color: #c0dd97; }
+  .badge-pro { background: #faeeda; color: #633806; border-color: #fac775; }
+  .card-cat { font-size: 9px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink3); }
+  .card-overview { font-size: 11px; color: var(--ink2); line-height: 1.6; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; flex: 1; }
+  .card-footer { display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--bg3); padding-top: 10px; margin-top: 4px; }
+  .card-date { font-size: 9px; color: var(--ink3); }
+  .pubity-tag { font-size: 8px; letter-spacing: 0.1em; color: var(--accent); background: #fff3ef; border: 1px solid #ffd5c8; padding: 2px 7px; text-transform: uppercase; }
+  .deck-link { font-size: 9px; color: var(--blue); text-decoration: none; }
+  .deck-link:hover { text-decoration: underline; }
+
+  .empty { text-align: center; padding: 100px 0; color: var(--ink3); }
+  .empty p { font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; }
+
+  .overlay { position: fixed; inset: 0; background: rgba(26,23,20,0.6); z-index: 200; display: flex; align-items: center; justify-content: center; padding: 24px; backdrop-filter: blur(2px); }
+  .modal { background: var(--bg); width: 100%; max-width: 580px; max-height: 90vh; overflow-y: auto; box-shadow: 0 24px 80px rgba(26,23,20,0.25); }
+  .modal-header { background: var(--ink); padding: 18px 24px; display: flex; align-items: center; justify-content: space-between; position: sticky; top: 0; }
+  .modal-title { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 14px; color: #fff; }
+  .modal-sub { font-size: 9px; letter-spacing: 0.14em; color: #888; text-transform: uppercase; margin-bottom: 3px; }
+  .modal-close { background: none; border: none; color: #888; font-size: 20px; cursor: pointer; padding: 0 4px; }
+  .modal-close:hover { color: #fff; }
+  .modal-body { padding: 24px; }
+
+  .fsec { margin-bottom: 24px; }
+  .fsec-label { font-size: 9px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--ink3); border-bottom: 1px solid var(--border); padding-bottom: 8px; margin-bottom: 14px; }
+  .fgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .ffull { grid-column: 1 / -1; }
+  .field { display: flex; flex-direction: column; gap: 5px; }
+  .field label { font-size: 9px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink3); }
+  .field input, .field select, .field textarea { background: #fff; border: 1px solid var(--border); padding: 8px 10px; font-family: 'DM Mono', monospace; font-size: 11px; color: var(--ink); outline: none; width: 100%; }
+  .field input:focus, .field select:focus, .field textarea:focus { border-color: var(--accent); }
+  .field textarea { resize: vertical; min-height: 80px; }
+  .form-actions { display: flex; align-items: center; gap: 12px; padding-top: 16px; border-top: 1px solid var(--border); }
+  .save-msg { font-size: 11px; color: var(--green); }
+  .save-msg.err { color: var(--red); }
+
+  .meta-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; margin-bottom: 16px; background: var(--border); border: 1px solid var(--border); }
+  .meta-cell { background: #fff; padding: 12px 14px; }
+  .meta-label { font-size: 8px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--ink3); margin-bottom: 4px; }
+  .meta-val { font-size: 12px; color: var(--ink); }
+  .overview-box { background: var(--bg2); border-left: 2px solid var(--accent); padding: 14px 16px; font-size: 12px; color: var(--ink2); line-height: 1.7; margin-bottom: 16px; }
+  .deck-cta { display: inline-block; background: var(--ink); color: #fff; text-decoration: none; padding: 9px 18px; font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; transition: background 0.15s; }
+  .deck-cta:hover { background: var(--accent); }
+
+  .syncing { animation: spin 1s linear infinite; display: inline-block; }
+  @keyframes spin { from{transform:rotate(0deg)} to{transform:rotate(360deg)} }
+
+  footer { border-top: 1px solid var(--bg3); padding: 16px 32px; margin-top: 40px; font-size: 10px; color: #bbb; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">Pubity<span>.</span></div>
+  <div class="hdiv"></div>
+  <div class="htitle">Creative Ideas Bank</div>
+  <div class="hright">
+    <span class="hcount" id="hcount">—</span>
+    <button class="btn" onclick="loadEntries()" id="syncBtn">↻ Sync</button>
+    <button class="btn btn-primary" onclick="openAdd()">+ Log Response</button>
+  </div>
+</header>
+
+<div class="statusbar">
+  <input type="text" id="searchQ" placeholder="Search brand, brief, category…" oninput="render()">
+  <span class="flabel">Filter:</span>
+  <select id="fCat" onchange="render()">
+    <option value="">All categories</option>
+    <option>Fashion Retail</option>
+    <option>Health and Wellness</option>
+    <option>FMCG (Food& Bev)</option>
+    <option>Entertainment</option>
+    <option>Technology (incl. gaming)</option>
+    <option>Travel</option>
+    <option>QSR</option>
+    <option>Finance</option>
+    <option>Automotive</option>
+    <option>Other</option>
+  </select>
+  <select id="fType" onchange="render()">
+    <option value="">All types</option>
+    <option>Inbound</option>
+    <option>Outbound</option>
+    <option>Proactive</option>
+  </select>
+  <span class="rcount" id="rcount"></span>
+</div>
+
+<main>
+  <div id="errorBox" class="error-box" style="display:none"></div>
+  <div id="loadingEl" class="loading">
+    <div class="dots"><span></span><span></span><span></span></div>
+    <p>Pulling from Google Sheets…</p>
+  </div>
+  <div id="grid" class="grid" style="display:none"></div>
+  <div id="emptyEl" class="empty" style="display:none"><p id="emptyMsg">No entries</p></div>
+</main>
+
+<!-- ADD MODAL -->
+<div id="addOverlay" class="overlay" style="display:none" onclick="if(event.target===this)closeAdd()">
+  <div class="modal" onclick="event.stopPropagation()">
+    <div class="modal-header">
+      <div class="modal-title">Log a Brand Response</div>
+      <button class="modal-close" onclick="closeAdd()">×</button>
+    </div>
+    <div class="modal-body">
+      <div class="fsec">
+        <div class="fsec-label">Core details</div>
+        <div class="fgrid">
+          <div class="field"><label>Brand *</label><input type="text" id="fBrand" placeholder="e.g. Nike, Lenovo"></div>
+          <div class="field"><label>Brand category *</label>
+            <select id="fCatA">
+              <option value="">— select —</option>
+              <option>Fashion Retail</option><option>Health and Wellness</option>
+              <option>FMCG (Food& Bev)</option><option>Entertainment</option>
+              <option>Technology (incl. gaming)</option><option>Travel</option>
+              <option>QSR</option><option>Finance</option><option>Automotive</option><option>Other</option>
+            </select>
+          </div>
+          <div class="field"><label>Type</label>
+            <select id="fTypeA"><option value="">— select —</option><option>Inbound</option><option>Outbound</option><option>Proactive</option></select>
+          </div>
+          <div class="field"><label>Date submitted</label><input type="date" id="fDate"></div>
+          <div class="field"><label>Pubity brand proposed</label><input type="text" id="fPubity" placeholder="e.g. Pubity, Pubity Sport"></div>
+          <div class="field"><label>Deck link</label><input type="text" id="fDeck" placeholder="Google Slides URL"></div>
+        </div>
+      </div>
+      <div class="fsec">
+        <div class="fsec-label">Brief overview</div>
+        <div class="field ffull"><label>Objective / response summary</label>
+          <textarea id="fOverview" placeholder="What was the client trying to achieve? What was Pubity's proposed response?"></textarea>
+        </div>
+      </div>
+      <div class="form-actions">
+        <button class="btn btn-primary" onclick="submitEntry()" id="submitBtn">Add to Sheet</button>
+        <button class="btn" onclick="closeAdd()">Cancel</button>
+        <span class="save-msg" id="saveMsg"></span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- DETAIL MODAL -->
+<div id="detailOverlay" class="overlay" style="display:none" onclick="if(event.target===this)closeDetail()">
+  <div class="modal" onclick="event.stopPropagation()">
+    <div class="modal-header">
+      <div>
+        <div class="modal-sub" id="dCat"></div>
+        <div class="modal-title" id="dBrand"></div>
+      </div>
+      <button class="modal-close" onclick="closeDetail()">×</button>
+    </div>
+    <div class="modal-body">
+      <div class="meta-grid" id="dMeta"></div>
+      <div id="dOverview"></div>
+      <div id="dDeck"></div>
+    </div>
+  </div>
+</div>
+
+<footer>Pubity Group Creative Ideas Bank · Connected to Google Sheets · Open in Chrome while signed into your Pubity Google account</footer>
+
+<script>
+const API = "https://script.google.com/macros/s/AKfycbxmr5b2yvDZ26ihYruAe-Z3vhMc_bRn43sqhlKzIrPOBZqfeeTUYH5_tID_D4nle82TGA/exec";
+let all = [];
+
+function esc(s) {
+  return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+function cleanDate(s) {
+  return (s||'').replace(/ \d{2}:\d{2}:\d{2} GMT[^\)]+\)/g,'').replace(/ \d{2}:\d{2}:\d{2} GMT\+\d{4}/g,'').trim();
+}
+function badgeClass(t) {
+  if (t==='Inbound') return 'badge badge-in';
+  if (t==='Outbound') return 'badge badge-out';
+  if (t==='Proactive') return 'badge badge-pro';
+  return 'badge';
+}
+
+async function loadEntries() {
+  const btn = document.getElementById('syncBtn');
+  btn.innerHTML = '<span class="syncing">↻</span>';
+  btn.disabled = true;
+  document.getElementById('errorBox').style.display = 'none';
+  try {
+    const res = await fetch(API + '?action=read', { credentials: 'include' });
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    const data = await res.json();
+    if (data.error) throw new Error(data.error);
+    all = (data.entries||[]).filter(e => (e['Brand']||'').trim());
+    document.getElementById('loadingEl').style.display = 'none';
+    document.getElementById('grid').style.display = 'grid';
+    render();
+  } catch(e) {
+    document.getElementById('loadingEl').style.display = 'none';
+    document.getElementById('errorBox').style.display = 'block';
+    document.getElementById('errorBox').innerHTML = '<strong>Could not load from Google Sheets.</strong> Make sure you\'re signed into your Pubity Group Google account in this browser.<br><span style="opacity:0.6;font-size:10px">Error: ' + esc(e.message) + '</span>';
+    document.getElementById('emptyEl').style.display = 'block';
+    document.getElementById('emptyMsg').textContent = 'Could not connect to Sheet';
+  } finally {
+    btn.innerHTML = '↻ Sync';
+    btn.disabled = false;
+  }
+}
+
+function render() {
+  const q = document.getElementById('searchQ').value.toLowerCase();
+  const cat = document.getElementById('fCat').value;
+  const type = document.getElementById('fType').value;
+  const filtered = all.filter(e => {
+    const mq = !q || ['Brand','Brief Overview','Brand Category','Pubity Group Brand Proposed'].some(k=>(e[k]||'').toLowerCase().includes(q));
+    return mq && (!cat || e['Brand Category']===cat) && (!type || e['Type']===type);
+  });
+  document.getElementById('hcount').textContent = all.length + ' entries';
+  document.getElementById('rcount').textContent = filtered.length !== all.length ? filtered.length + ' of ' + all.length + ' shown' : '';
+  const grid = document.getElementById('grid');
+  const empty = document.getElementById('emptyEl');
+  if (!filtered.length) {
+    grid.innerHTML = ''; empty.style.display = 'block';
+    document.getElementById('emptyMsg').textContent = all.length ? 'No entries match your filters' : 'No entries yet — log your first response';
+    return;
+  }
+  empty.style.display = 'none';
+  grid.innerHTML = filtered.map(e => {
+    const idx = all.indexOf(e);
+    const deck = e['Deck Link'] && !['HERE','HERE (1)','HERE(1)'].includes((e['Deck Link']||'').trim()) ? e['Deck Link'] : null;
+    return `<div class="card" onclick="openDetail(${idx})">
+      <div class="card-top">
+        <div class="card-brand">${esc(e['Brand'])}</div>
+        ${e['Type'] ? `<span class="${badgeClass(e['Type'])}">${esc(e['Type'])}</span>` : ''}
+      </div>
+      <div class="card-cat">${esc(e['Brand Category']||'')}</div>
+      ${e['Brief Overview']
+        ? `<div class="card-overview">${esc(e['Brief Overview'])}</div>`
+        : `<div class="card-overview" style="color:var(--ink3);font-style:italic">No overview logged</div>`}
+      <div class="card-footer">
+        <span class="card-date">${esc(cleanDate(e['Date/Period Submitted']))}</span>
+        <div style="display:flex;gap:6px;align-items:center">
+          ${e['Pubity Group Brand Proposed'] ? `<span class="pubity-tag">${esc(e['Pubity Group Brand Proposed'])}</span>` : ''}
+          ${deck ? `<a class="deck-link" href="${esc(deck)}" target="_blank" onclick="event.stopPropagation()">→ Deck</a>` : ''}
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function openDetail(idx) {
+  const e = all[idx]; if (!e) return;
+  document.getElementById('dBrand').textContent = e['Brand']||'—';
+  document.getElementById('dCat').textContent = e['Brand Category']||'';
+  const meta = [['Type',e['Type']],['Date submitted',cleanDate(e['Date/Period Submitted'])],['Pubity brand',e['Pubity Group Brand Proposed']]].filter(([,v])=>v);
+  document.getElementById('dMeta').innerHTML = meta.map(([l,v])=>`<div class="meta-cell"><div class="meta-label">${esc(l)}</div><div class="meta-val">${esc(v)}</div></div>`).join('');
+  document.getElementById('dOverview').innerHTML = e['Brief Overview'] ? `<div class="overview-box">${esc(e['Brief Overview'])}</div>` : '';
+  const deck = e['Deck Link'] && !['HERE','HERE (1)','HERE(1)'].includes((e['Deck Link']||'').trim()) ? e['Deck Link'] : null;
+  document.getElementById('dDeck').innerHTML = deck ? `<a class="deck-cta" href="${esc(deck)}" target="_blank">→ Open deck in Google Slides</a>` : '';
+  document.getElementById('detailOverlay').style.display = 'flex';
+}
+function closeDetail() { document.getElementById('detailOverlay').style.display = 'none'; }
+
+function openAdd() {
+  document.getElementById('fDate').value = new Date().toISOString().split('T')[0];
+  document.getElementById('saveMsg').textContent = '';
+  document.getElementById('addOverlay').style.display = 'flex';
+}
+function closeAdd() {
+  document.getElementById('addOverlay').style.display = 'none';
+  ['fBrand','fCatA','fTypeA','fDate','fPubity','fDeck','fOverview'].forEach(id=>document.getElementById(id).value='');
+}
+
+async function submitEntry() {
+  const brand = document.getElementById('fBrand').value.trim();
+  const cat = document.getElementById('fCatA').value;
+  if (!brand||!cat) { showMsg('Brand and category are required.',true); return; }
+  const payload = { action:'write', 'Type':document.getElementById('fTypeA').value, 'Brand Category':cat, 'Date/Period Submitted':document.getElementById('fDate').value, 'Brand':brand, 'Pubity Group Brand Proposed':document.getElementById('fPubity').value.trim(), 'Deck Link':document.getElementById('fDeck').value.trim(), 'Brief Overview':document.getElementById('fOverview').value.trim() };
+  const btn = document.getElementById('submitBtn');
+  btn.disabled=true; btn.textContent='Saving…';
+  try {
+    const res = await fetch(API, { method:'POST', credentials:'include', body:JSON.stringify(payload) });
+    const data = await res.json();
+    if (data.error) throw new Error(data.error);
+    showMsg('✓ Added to Sheet');
+    setTimeout(()=>{ closeAdd(); loadEntries(); }, 900);
+  } catch(e) { showMsg('Error: '+e.message,true); }
+  finally { btn.disabled=false; btn.textContent='Add to Sheet'; }
+}
+
+function showMsg(msg,isErr) {
+  const el = document.getElementById('saveMsg');
+  el.textContent = msg; el.className = 'save-msg'+(isErr?' err':'');
+}
+
+document.addEventListener('keydown', e=>{ if(e.key==='Escape'){closeAdd();closeDetail();} });
+loadEntries();
+</script>
+</body>
+</html>
